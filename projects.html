@@ -194,8 +194,8 @@
                 The backtest over 48 races showed the model ties an "always pick pole" baseline, because most features
                 derive from qualifying pace. I publish that baseline on the dashboard beside the model, and I documented
                 the root cause and the fixes it led to in the repo. After the R17 rebuild, both models beat the
-                baseline on log loss in 4 of the first 5 live races. Both are frozen from R19, so the last six
-                races are a clean out-of-sample test.
+                baseline on average log loss over the last seven races, Monte Carlo 1.571 and XGBoost 1.745
+                against 1.775. Both stayed frozen from R19 to the season finale.
               </p>
             </div>
 
@@ -260,45 +260,45 @@
         <section class="border-t border-f1red/40 bg-black/50 p-5 font-mono text-xs text-slate-100 sm:p-7" aria-label="Live season feed">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <p class="flex items-center gap-2 text-[11px] tracking-widest text-f1red"><span class="blink h-2 w-2 rounded-full bg-f1red"></span>LIVE SEASON FEED // 2026</p>
-            <p class="text-[10px] tracking-widest text-mute" data-f1="status">SNAPSHOT AFTER R21</p>
+            <p class="text-[10px] tracking-widest text-mute" data-f1="status">FINAL &middot; 2026 SEASON</p>
           </div>
 
           <!-- Season record vs the baseline -->
           <div class="mt-5 grid grid-cols-2 gap-px border border-line bg-line lg:grid-cols-4">
             <div class="bg-panel p-4">
               <p class="text-[10px] tracking-widest text-mute">MONTE CARLO</p>
-              <p class="mt-1 text-2xl font-bold text-go" data-f1="mc-record">12/21</p>
-              <p class="text-mute"><span data-f1="mc-pct">57%</span> winners</p>
+              <p class="mt-1 text-2xl font-bold text-go" data-f1="mc-record">12/23</p>
+              <p class="text-mute"><span data-f1="mc-pct">52%</span> winners</p>
             </div>
             <div class="bg-panel p-4">
               <p class="text-[10px] tracking-widest text-mute">XGBOOST</p>
-              <p class="mt-1 text-2xl font-bold text-tele" data-f1="xgb-record">9/18</p>
-              <p class="text-mute"><span data-f1="xgb-pct">50%</span> since debut</p>
+              <p class="mt-1 text-2xl font-bold text-tele" data-f1="xgb-record">9/20</p>
+              <p class="text-mute"><span data-f1="xgb-pct">45%</span> since debut</p>
             </div>
             <div class="bg-panel p-4">
               <p class="text-[10px] tracking-widest text-mute">ALWAYS-POLE BASELINE</p>
-              <p class="mt-1 text-2xl font-bold text-sector" data-f1="pole-record">15/21</p>
-              <p class="text-mute"><span data-f1="pole-pct">71%</span> winners</p>
+              <p class="mt-1 text-2xl font-bold text-sector" data-f1="pole-record">15/23</p>
+              <p class="text-mute"><span data-f1="pole-pct">65%</span> winners</p>
             </div>
             <div class="bg-panel p-4">
               <p class="text-[10px] tracking-widest text-mute">MEAN LOG LOSS</p>
-              <p class="mt-1 text-2xl font-bold text-white"><span data-f1="mc-logloss">1.424</span></p>
-              <p class="text-mute">vs pole <span data-f1="pole-logloss">1.174</span> &middot; lower wins</p>
+              <p class="mt-1 text-2xl font-bold text-white"><span data-f1="mc-logloss">1.515</span></p>
+              <p class="text-mute">vs pole <span data-f1="pole-logloss">1.296</span> &middot; lower wins</p>
             </div>
           </div>
 
           <!-- Last scored race and the next locked call -->
           <div class="mt-4 grid gap-4 md:grid-cols-2">
             <div class="border border-line p-4">
-              <p class="text-[10px] tracking-widest text-mute">LAST RACE &middot; <span data-f1="last-round">R21 // LAS VEGAS</span></p>
-              <p class="mt-2">Pick: <span class="text-white" data-f1="last-pick">Andrea Kimi Antonelli (39.48%)</span></p>
+              <p class="text-[10px] tracking-widest text-mute">LAST RACE &middot; <span data-f1="last-round">R23 // ABU DHABI</span></p>
+              <p class="mt-2">Pick: <span class="text-white" data-f1="last-pick">Isack Hadjar (36.23%)</span></p>
               <p class="mt-1">Winner: <span class="text-white" data-f1="last-winner">Max Verstappen</span>
                 <span class="ml-2 font-bold text-f1red" data-f1="last-verdict">MISS</span></p>
             </div>
             <div class="border border-tele/40 bg-tele/5 p-4">
-              <p class="text-[10px] tracking-widest text-mute">NEXT RACE &middot; <span data-f1="next-round">AFTER R20</span></p>
-              <p class="mt-2">Pick: <span class="text-white" data-f1="next-pick">Awaiting next weekend</span></p>
-              <p class="mt-1 text-tele" data-f1="next-status">STANDBY</p>
+              <p class="text-[10px] tracking-widest text-mute">NEXT RACE &middot; <span data-f1="next-round">2026 SEASON COMPLETE</span></p>
+              <p class="mt-2">Pick: <span class="text-white" data-f1="next-pick">Back for the 2027 opener</span></p>
+              <p class="mt-1 text-tele" data-f1="next-status">OFF-SEASON</p>
             </div>
           </div>
 

@@ -15,6 +15,7 @@
   'use strict';
 
   const REPO = 'brinda0301/F1-predictions';
+  const SEASON_ROUNDS = 23;   // 2026 calendar length
   const RAW = `https://raw.githubusercontent.com/${REPO}/main/`;
   const API = `https://api.github.com/repos/${REPO}/contents/races`;
 
@@ -135,9 +136,10 @@
         set('next-status', 'DATA LOADING');
       }
     } else {
-      set('next-round', `AFTER R${last.round}`);
-      set('next-pick', 'Awaiting next weekend');
-      set('next-status', 'STANDBY');
+      const done = last.round >= SEASON_ROUNDS;
+      set('next-round', done ? '2026 SEASON COMPLETE' : `AFTER R${last.round}`);
+      set('next-pick', done ? 'Back for the 2027 opener' : 'Awaiting next weekend');
+      set('next-status', done ? 'OFF-SEASON' : 'STANDBY');
     }
 
     const t = new Date().toISOString().slice(11, 16);
